@@ -1,0 +1,1056 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>menuWindow</class>
+ <widget class="QDialog" name="menuWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>629</width>
+    <height>409</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Menu</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QPushButton{background-image: url(:/new/bg/image/button.png);}</string>
+  </property>
+  <widget class="QStackedWidget" name="menuWidget">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>629</width>
+     <height>409</height>
+    </rect>
+   </property>
+   <property name="currentIndex">
+    <number>8</number>
+   </property>
+   <widget class="QWidget" name="main">
+    <property name="cursor">
+     <cursorShape>ArrowCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QWidget#main {background-image: url(:/new/bg/image/menu.png)}</string>
+    </property>
+    <widget class="QPushButton" name="pushButton_play">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>47</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Commencer</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_charger">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>100</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Charger une partie</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_friends">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>200</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Liste d'amis</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_ranking">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>250</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Classement</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_join">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>150</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Rejoindre</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_regle">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>300</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Regle de jeu</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_disconnect">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>350</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Deconnexion</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="join">
+    <property name="styleSheet">
+     <string notr="true">QWidget#join {background-image: url(:/new/bg/image/join.png)}</string>
+    </property>
+    <widget class="QTableWidget" name="table_join">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>211</width>
+       <height>331</height>
+      </rect>
+     </property>
+     <attribute name="horizontalHeaderDefaultSectionSize">
+      <number>125</number>
+     </attribute>
+     <row>
+      <property name="text">
+       <string>1</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>2</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>3</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>4</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>5</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>6</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>7</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>8</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>9</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>10</string>
+      </property>
+     </row>
+     <column>
+      <property name="text">
+       <string>Invitation de:</string>
+      </property>
+     </column>
+     <item row="0" column="0">
+      <property name="text">
+       <string/>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_to_join">
+     <property name="geometry">
+      <rect>
+       <x>260</x>
+       <y>80</y>
+       <width>301</width>
+       <height>41</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_rejoindre">
+     <property name="geometry">
+      <rect>
+       <x>260</x>
+       <y>30</y>
+       <width>171</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Invitation a rejoindre:</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_join_game">
+     <property name="geometry">
+      <rect>
+       <x>260</x>
+       <y>140</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Rejoindre</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_actualize">
+     <property name="geometry">
+      <rect>
+       <x>260</x>
+       <y>190</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Actualiser</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_join_retour">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>344</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="charger">
+    <property name="styleSheet">
+     <string notr="true">QWidget#charger {background-image: url(:/new/bg/image/resume.png)}</string>
+    </property>
+    <widget class="QTableWidget" name="table_charge">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>281</width>
+       <height>331</height>
+      </rect>
+     </property>
+     <attribute name="horizontalHeaderDefaultSectionSize">
+      <number>230</number>
+     </attribute>
+     <row>
+      <property name="text">
+       <string>1</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>2</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>3</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>4</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>5</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>6</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>7</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>8</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>9</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>10</string>
+      </property>
+     </row>
+     <column>
+      <property name="text">
+       <string>Partie avec:</string>
+      </property>
+     </column>
+     <item row="0" column="0">
+      <property name="text">
+       <string/>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_charge">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>100</y>
+       <width>301</width>
+       <height>41</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_charge">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>150</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Charger</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_charge_retour">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>340</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="labelResumeGame">
+     <property name="geometry">
+      <rect>
+       <x>310</x>
+       <y>60</y>
+       <width>281</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: 'red'</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="play">
+    <property name="styleSheet">
+     <string notr="true">QWidget#play {background-image: url(:/new/bg/image/play.png)}</string>
+    </property>
+    <widget class="QPushButton" name="pushButton_oneVone">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>47</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>1 VS 1</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_twoVtwo">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>100</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>2 VS 2</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_retour">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>250</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="friends">
+    <property name="styleSheet">
+     <string notr="true">QWidget#friends {background-image: url(:/new/bg/image/friends.png)}</string>
+    </property>
+    <widget class="QPushButton" name="pushButton_add">
+     <property name="geometry">
+      <rect>
+       <x>211</x>
+       <y>47</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Ajouter un ami</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_friend_retour">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>250</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_friend_list">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>100</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Liste d'amis</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="friends_add">
+    <property name="styleSheet">
+     <string notr="true">QWidget#friends_add {background-image: url(:/new/bg/image/friends.png)}</string>
+    </property>
+    <widget class="QLineEdit" name="friend_to_add">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>47</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QLabel" name="friend_to_add_label">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>30</y>
+       <width>171</width>
+       <height>17</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Donner le pseudo:</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_friend_add_retour">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>250</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_friend_add">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>100</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Ajouter</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="ranking">
+    <property name="styleSheet">
+     <string notr="true">QWidget#ranking {background-image: url(:/new/bg/image/ranking.png)}</string>
+    </property>
+    <widget class="QPushButton" name="pushButton_r_friends">
+     <property name="geometry">
+      <rect>
+       <x>211</x>
+       <y>75</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Classement Amis</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_r_glob">
+     <property name="geometry">
+      <rect>
+       <x>211</x>
+       <y>130</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Classement Global</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_r_retour">
+     <property name="geometry">
+      <rect>
+       <x>211</x>
+       <y>310</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="rank">
+    <property name="styleSheet">
+     <string notr="true">QWidget#rank {background-image: url(:/new/bg/image/ranking.png)}</string>
+    </property>
+    <widget class="QTableWidget" name="tableRank">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>401</width>
+       <height>331</height>
+      </rect>
+     </property>
+     <attribute name="horizontalHeaderDefaultSectionSize">
+      <number>125</number>
+     </attribute>
+     <row>
+      <property name="text">
+       <string>1</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>2</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>3</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>4</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>5</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>6</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>7</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>8</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>9</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>10</string>
+      </property>
+     </row>
+     <column>
+      <property name="text">
+       <string>Pseudo</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Wins</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Loses</string>
+      </property>
+     </column>
+     <item row="0" column="0">
+      <property name="text">
+       <string/>
+      </property>
+     </item>
+     <item row="0" column="1">
+      <property name="text">
+       <string/>
+      </property>
+     </item>
+     <item row="0" column="2">
+      <property name="text">
+       <string/>
+      </property>
+     </item>
+    </widget>
+    <widget class="QPushButton" name="pushButton_rf_retour">
+     <property name="geometry">
+      <rect>
+       <x>211</x>
+       <y>350</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="friend_list">
+    <property name="styleSheet">
+     <string notr="true">QWidget#friend_list {background-image: url(:/new/bg/image/friends.png)}</string>
+    </property>
+    <widget class="QTableWidget" name="table_friend">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>0</y>
+       <width>151</width>
+       <height>331</height>
+      </rect>
+     </property>
+     <attribute name="horizontalHeaderDefaultSectionSize">
+      <number>125</number>
+     </attribute>
+     <row>
+      <property name="text">
+       <string>1</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>2</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>3</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>4</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>5</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>6</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>7</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>8</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>9</string>
+      </property>
+     </row>
+     <row>
+      <property name="text">
+       <string>10</string>
+      </property>
+     </row>
+     <column>
+      <property name="text">
+       <string>Pseudo</string>
+      </property>
+     </column>
+     <item row="0" column="0">
+      <property name="text">
+       <string/>
+      </property>
+     </item>
+    </widget>
+    <widget class="QPushButton" name="pushButton_fl_retour">
+     <property name="geometry">
+      <rect>
+       <x>211</x>
+       <y>351</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEditFriendPseudo">
+     <property name="geometry">
+      <rect>
+       <x>240</x>
+       <y>80</y>
+       <width>301</width>
+       <height>41</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QLabel" name="labelFriendList">
+     <property name="geometry">
+      <rect>
+       <x>240</x>
+       <y>50</y>
+       <width>271</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Pseudo de l'ami avec lequel vous voulez jouer: </string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButtonFriendListPLay">
+     <property name="geometry">
+      <rect>
+       <x>240</x>
+       <y>130</y>
+       <width>131</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Inviter à jouer</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_chat">
+     <property name="geometry">
+      <rect>
+       <x>410</x>
+       <y>130</y>
+       <width>131</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Chat</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="labelErrorFriends">
+     <property name="geometry">
+      <rect>
+       <x>240</x>
+       <y>0</y>
+       <width>371</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">color: 'red'</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="chat">
+    <property name="styleSheet">
+     <string notr="true">QWidget#chat {background-image: url(:/new/bg/image/background.png)}</string>
+    </property>
+    <widget class="QListWidget" name="listWidgetConnect">
+     <property name="geometry">
+      <rect>
+       <x>415</x>
+       <y>10</y>
+       <width>201</width>
+       <height>251</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>Connexion et deconnexion:</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLineEdit" name="lineEditChat">
+     <property name="geometry">
+      <rect>
+       <x>110</x>
+       <y>350</y>
+       <width>391</width>
+       <height>41</height>
+      </rect>
+     </property>
+    </widget>
+    <widget class="QLabel" name="labelChat">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>350</y>
+       <width>151</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Votre message:</string>
+     </property>
+    </widget>
+    <widget class="QListWidget" name="listWidgetChat">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>381</width>
+       <height>321</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>Chat:</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QPushButton" name="pushButtonSend">
+     <property name="geometry">
+      <rect>
+       <x>520</x>
+       <y>350</y>
+       <width>91</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Envoyer</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButtonChatRetour">
+     <property name="geometry">
+      <rect>
+       <x>410</x>
+       <y>280</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="regle">
+    <property name="styleSheet">
+     <string notr="true">QWidget#regle {background-image: url(:/new/bg/image/background.png)}</string>
+    </property>
+    <widget class="QPlainTextEdit" name="plainTextEdit_regle">
+     <property name="geometry">
+      <rect>
+       <x>70</x>
+       <y>10</y>
+       <width>411</width>
+       <height>341</height>
+      </rect>
+     </property>
+     <property name="plainText">
+      <string>PRESENTATION 
+- un plateau de jeu;
+- 2 zones de stockage; 
+- 20 barrières et 4 pions.
+BUT DU JEU
+Atteindre le premier la ligne opposée à sa ligne de départ.
+REGLE POUR 2 JOUEURS
+En début de partie, les barrières sont remisées dans leur zone de stockage (10 
+par joueur). 
+Chaque joueur pose son pion au centre de sa ligne de départ.
+Un tirage au sort détermine qui commence.
+Déroulement d’une partie
+A tour de rôle, chaque joueur choisit de déplacer son pion ou de poser une de 
+ses barrières. 
+Lorsqu’il n’a plus de barrières, un joueur est obligé de déplacer son pion.
+Déplacement des pions:
+les pions se déplacent d’une case, horizontalement ou verticalement, en avant 
+ou en arrière ; les barrières doivent être contournées.
+Pose des barrières:
+une barrière doit être posée exactement entre 2 blocs de 2 cases.
+La pose des barrières a pour but de se créer son propre chemin ou de ralentir 
+l’adversaire, mais il est interdit de lui fermer totalement l’accès à sa ligne de but: 
+il faut toujours lui laisser une solution. 
+Face à face:
+quand les 2 pions se retrouvent en vis-à-vis sur 2 cases voisines non séparées 
+par une barrière, le joueur dont c’est le tour peut sauter son adversaire et se 
+placer derrière lui. 
+Si une barrière est située derrière le pion sauté, le joueur peut choisir de 
+bifurquer à droite ou à gauche du pion sauté.
+FIN DE LA PARTIE
+Le premier joueur qui atteint une des 9 cases de la ligne opposée à sa ligne de 
+départ gagne la partie.
+DUREE D’UNE PARTIE
+De 10 à 20 minutes.
+En tournoi, il est possible d’allouer à chaque joueur un temps limité.
+REGLE POUR 4 JOUEURS
+En début de partie, les 4 pions sont disposés au centre de chacun des 4 cotés 
+du plateau et chaque joueur dispose de 5 barrières. 
+Les règles sont strictement identiques, mais on ne peut sauter plus d’un pion 
+à la fois.</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_regle">
+     <property name="geometry">
+      <rect>
+       <x>70</x>
+       <y>370</y>
+       <width>161</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Source: Gigamic</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_regle_retour">
+     <property name="geometry">
+      <rect>
+       <x>210</x>
+       <y>360</y>
+       <width>211</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Retour</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_video">
+     <property name="geometry">
+      <rect>
+       <x>510</x>
+       <y>50</y>
+       <width>111</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Lien video:</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_video">
+     <property name="geometry">
+      <rect>
+       <x>490</x>
+       <y>80</y>
+       <width>131</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Video</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

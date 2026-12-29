@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/new/bg">
+        <file>../image/background.png</file>
+        <file>../image/button.png</file>
+        <file>../image/splash.png</file>
+        <file>../image/friends.png</file>
+        <file>../image/game.png</file>
+        <file>../image/join.png</file>
+        <file>../image/menu.png</file>
+        <file>../image/play.png</file>
+        <file>../image/ranking.png</file>
+        <file>../image/resume.png</file>
+        <file>../image/back_arrow.png</file>
+    </qresource>
+</RCC>

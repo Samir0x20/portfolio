@@ -1,0 +1,6 @@
+
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(–‡ÚÅşÿÿÿÿ
+x
+java:S1149#"VReplace the synchronized class "Hashtable" by an unsynchronized one such as "HashMap".(ü¾Ü¬ûÿÿÿÿ8‰½ª²‰1
+V
+java:S1117C"9Rename "index" which hides the field declared at line 32.(—šò8î†Î÷ƒ1

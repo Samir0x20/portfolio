@@ -1,0 +1,23 @@
+
+d
+java:S1192U"NDefine a constant instead of duplicating this literal "buyerUsername" 3 times.(–¯¢¹
+e
+java:S1192U"ODefine a constant instead of duplicating this literal "sellerUsername" 3 times.(–¯¢¹
+d
+java:S1192"IDefine a constant instead of duplicating this literal "ACCOUNTS" 3 times.(ñÅ«‡ÿÿÿÿÿ
+]
+java:S1192€"FDefine a constant instead of duplicating this literal "token" 5 times.(’¦
+\
+java:S1192"FDefine a constant instead of duplicating this literal "price" 8 times.(Å‘İÇ
+_
+java:S1192"IDefine a constant instead of duplicating this literal "inStore" 10 times.(Å‘İÇ
+`
+java:S1192"JDefine a constant instead of duplicating this literal "deckName" 17 times.(Å‘İÇ
+\
+java:S1192"FDefine a constant instead of duplicating this literal "STORE" 7 times.(Ú“İ
+`
+java:S1192"JDefine a constant instead of duplicating this literal "username" 18 times.(Å‘İÇ
+J
+java:S1066D"/Merge this if statement with the enclosing one.(–ß€±øÿÿÿÿ
+n
+java:S2737‘"WAdd logic to this catch clause or eliminate it and rethrow the exception automatically.(ö™û

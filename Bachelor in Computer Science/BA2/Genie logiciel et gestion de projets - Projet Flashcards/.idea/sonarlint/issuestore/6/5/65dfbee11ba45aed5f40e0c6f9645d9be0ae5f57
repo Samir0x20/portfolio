@@ -1,0 +1,24 @@
+
+a
+java:S1192t"FDefine a constant instead of duplicating this literal " AND " 3 times.(êµ”üÿÿÿÿ
+c
+java:S1192R"HDefine a constant instead of duplicating this literal " WHERE " 4 times.(ĞÁÇÎúÿÿÿÿ
+j
+java:S2095T"OUse try-with-resources or close this "PreparedStatement" in a "finally" clause.(ƒ»ÊŞûÿÿÿÿ
+c
+java:S2095á"GUse try-with-resources or close this "Statement" in a "finally" clause.(é°Áµşÿÿÿÿ
+j
+java:S20958"OUse try-with-resources or close this "PreparedStatement" in a "finally" clause.(ƒ»ÊŞûÿÿÿÿ
+k
+java:S2095š"OUse try-with-resources or close this "PreparedStatement" in a "finally" clause.(ƒ»ÊŞûÿÿÿÿ
+j
+java:S2095y"OUse try-with-resources or close this "PreparedStatement" in a "finally" clause.(ƒ»ÊŞûÿÿÿÿ
+k
+java:S2095¾"OUse try-with-resources or close this "PreparedStatement" in a "finally" clause.(ƒ»ÊŞûÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(¥äû¹
+S	java:S106"9Replace this use of System.out or System.err by a logger.(¸±ÌŞúÿÿÿÿ
+S	java:S106>"9Replace this use of System.out or System.err by a logger.(¶‘…¯øÿÿÿÿ
+n
+java:S2737 "WAdd logic to this catch clause or eliminate it and rethrow the exception automatically.(ö™û
+n
+java:S2737ä"WAdd logic to this catch clause or eliminate it and rethrow the exception automatically.(ö™û

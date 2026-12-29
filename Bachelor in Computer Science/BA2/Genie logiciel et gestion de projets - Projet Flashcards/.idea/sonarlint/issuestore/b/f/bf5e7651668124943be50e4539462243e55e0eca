@@ -1,0 +1,16 @@
+
+a
+java:S1192b"FDefine a constant instead of duplicating this literal "Error" 3 times.(ò¦ßĞÿÿÿÿÿ
+e
+java:S1192b"JDefine a constant instead of duplicating this literal "Error in " 3 times.(ò¦ßĞÿÿÿÿÿ
+~
+java:S1104"\Make questionTextArea a static final constant or non-public and provide accessors if needed.(€Æğéşÿÿÿÿ8Ÿ¼ª²‰1
+}
+java:S1104"[Make questionwebView a static final constant or non-public and provide accessors if needed.(Ê‚ïåıÿÿÿÿ8Ÿ¼ª²‰1
+x
+java:S1104"VMake saveButton a static final constant or non-public and provide accessors if needed.(˜…øÿÿÿÿ8Ÿ¼ª²‰1
+u
+java:S1104"XMake returnButton a static final constant or non-public and provide accessors if needed.(ùÁ£8Ÿ¼ª²‰1
+~
+java:S1104 "\Make categoryTextArea a static final constant or non-public and provide accessors if needed.(¿ƒ¿ãøÿÿÿÿ8Ÿ¼ª²‰1
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(–‡ÚÅşÿÿÿÿ

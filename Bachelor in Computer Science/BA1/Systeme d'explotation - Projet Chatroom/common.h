@@ -1,0 +1,58 @@
+#ifndef __COMMON_H
+#define __COMMON_H
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int _checked(int ret, char* calling_function) {
+  if (ret < 0) {   
+    perror(calling_function);
+    exit(EXIT_FAILURE);
+  }
+  
+  return ret;
+}
+
+
+// La macro nous permet de prendre la fonction appelé en tant que paramétre
+#define checked(call) _checked(call, #call)
+
+
+// Fonction qui ecrit, dans le socket, le message passé en paramétre
+int ssend(int sock, void* data, size_t len) { 
+  checked(write(sock, &len, sizeof(len)));
+  return checked(write(sock, data, len));
+}
+
+// Fonction qui revoie la taille en bytes et ecrit le message du socket en bytes dans une nouvelle adresse 
+size_t receive(int sock, void** dest) {
+  size_t nbytes_to_receive;
+  if (checked(read(sock, &nbytes_to_receive, sizeof(nbytes_to_receive))) == 0) {
+    // connection fermé
+    
+    return 0;
+  };
+  unsigned char* buffer = malloc(nbytes_to_receive);
+  if (buffer == NULL) {
+    fprintf(stderr, "malloc could not allocate %zd bytes", nbytes_to_receive);
+    perror("");
+    exit(1);
+  }
+  size_t total_received = 0;
+
+  while (nbytes_to_receive > 0) { // ecrit byte par byte le contenue du socket dans la nouvelle adress
+    size_t received = checked(read(sock, &buffer[total_received], nbytes_to_receive));
+    if (received < 0) {
+      
+      return total_received;
+    }
+    total_received += received;
+    nbytes_to_receive -= received;
+  }
+  *dest = buffer;
+  
+  return total_received;
+}
+
+#endif  // __COMMON_H

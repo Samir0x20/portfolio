@@ -1,0 +1,224 @@
+\documentclass{article}
+\usepackage[english]{babel}
+\usepackage{float}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage{semantic}
+\usepackage{listings}
+
+\lstset{frame=tb,
+  language=Python,
+  aboveskip=3mm,
+  belowskip=3mm,
+  showstringspaces=false,
+  columns=flexible,
+  basicstyle={\small\ttfamily},
+  numbers=none,
+  numberstyle=\tiny\color{gray},
+  keywordstyle=\color{blue},
+  commentstyle=\color{dkgreen},
+  stringstyle=\color{purple},
+  breaklines=true,
+  breakatwhitespace=true,
+  tabsize=3
+}
+
+\begin{document}
+    \begin{titlepage}
+       
+        \centering
+        \vspace*{\baselineskip}
+        \rule{\textwidth}{1.6pt}\vspace*{-\baselineskip}\vspace*{2pt}
+        \rule{\textwidth}{0.4pt}\\[\baselineskip]
+        {\LARGE  Rapport Projet : INFO-F302 - Informatique fondamentale }\\[0.2\baselineskip]
+        \rule{\textwidth}{0.4pt}\vspace*{-\baselineskip}\vspace{3.2pt}
+        \rule{\textwidth}{1.6pt}\\[\baselineskip]
+        \scshape
+        \vspace*{2\baselineskip}
+        \begin{figure}[H]
+          \centering
+    	    \includegraphics[scale=0.6]{logo.png}
+           \label{fig:logo}
+        \end{figure}
+        \vspace*{2\baselineskip}
+        \vfill
+        Azmar Samir 503446, Biral Anton 523547, Bollengier Thomas 498727\par
+        {\scshape Décembre 2023} \\
+        {\large Université Libre de Bruxelles}\par
+    \end{titlepage}
+\renewcommand{\contentsname}{Table des matières.}
+\tableofcontents
+
+\newpage
+
+\section{Introduction}
+
+Nous cherchons à écrire une formule de problème SAT en Fonction Normale Conjonctive (FNC / CNF en Anglais) qui, donnée deux listes de chaînes de caractères $P$ et $N$ et un entier $k$ décrit un automate qui accepte les chaînes de $P$, et refuse celles de $N$, avec au plus $k$ états, si celui-ci existe.
+\newpage
+
+\section{Choix des variables}
+$q_i$: Code les états acceptants\newline
+$q_i = \top$: l'état $q_i$ est acceptant\newline
+ - $i$: à quel état $q$ fait référence\newline\newline
+$t_{q_0, q_1, l}$: Code les transitions de l'automate\newline
+$t_{q_0, q_1, l} = \top$: Il existe une transition de lettre $l$ menant de l'état $q_0$ à l'état $q_1$\newline
+ - $q_0$: état initial de la transition\newline
+ - $q_1$: état final de la transition\newline
+ - $l$: lettre de l'alphabet $\Sigma$ à laquelle correspond la transition\newline\newline
+ - 
+$x_{n, q, w, l}$: modélise l'exécution d'un mot sur l'automate recherché\newline
+$x_{n, q, w, l} = \top$: pour la lettre $l$ d'un mot $w$ de P ou N, il existe une transition quelconque correspondant à cette lettre menant à un état $q$\newline
+ - $n$: l'ensemble P ou N\newline
+ - $q$: l'état auquel termine cette exécution\newline
+ - $w$: un mot de P ou N (référencé dans le code par son indice entier)\newline
+ - $l$: l'indice d'une lettre du mot $w$ (Attention, $l$ = 1 correspond à la première lettre du mot. $l$ = 0 est réservé pour l'état initial de l'automate)\newline
+
+
+\newpage
+\section{Questions}
+
+\subsection{Question 1}
+
+-Chaque lettre d'un mot w de P correspond à au moins un état (Certains mots de N ne peuvent pas avoir d'exécution complète, l'automate étant incomplet).\newline
+
+$\phi_1 = \bigwedge_{n \in P,\ w \in n,\ l \in \{1, ..., len(w)\}}(\bigvee_{ q \in \{0, ..., k-1\}}  x_{n, q, w, l})$\newline\newline
+-Chaque lettre d'un mot w de P et N correspond à au plus un état.\newline 
+
+$\phi_2 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l \in \{1, ..., len(w)\},\  q_0 \in \{0, ..., k-1\}}( x_{n, q_0, w, l}  \rightarrow \bigwedge_{q_1 \in \{0, ..., k-1\},\ q_0 \neq q_1} x_{n, q_1, w, l})$\newline
+
+En CNF:\newline
+
+$\phi_2 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l \in \{1, ..., len(w)\},\  q_0, q_1 \in \{0, ..., k-1\},\ q_0 \neq q_1}( \neg x_{n, q_0, w, l} \vee \neg x_{n, q_1, w, l})$\newline\newline
+-L'état initial est toujours l'état $q_0$\newline
+
+$\phi_3 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l=0,\ q=0}(x_{n, q, w, l})$\newline\newline
+-Si part d'une exécution existe de lettre l d'un mot w menant à un état $q_1$, précédée d'une exécution menant à un état $q_0$, alors il existe une transition correspondant à cette lettre menant de l'état $q_0$ à l'état $q_1$\newline
+
+$\phi_4 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l \in \{1, ..., len(w)\},\ q_0, q_1 \in \{0, ..., k-1\}}((x_{n, q_0, w, l-1} \wedge x_{n, q_1, w, l}) \rightarrow t_{q_0, q_1, w[l]})$\newline
+
+En CNF:\newline
+
+$\phi_4 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l \in \{1, ..., len(w)\},\ q_0, q_1 \in \{0, ..., k-1\}}(\neg x_{n, q_0, w, l-1} \vee \neg x_{n, q_1, w, l} \vee t_{q_0, q_1, w[l]})$\newline\newline
+-Si une exécution existe menant à un état $q_0$ avec une lettre $l-1$, et il existe une transition commençant à $q_0$ de lettre $l$ menant vers un état $q_1$, alors il existe alors une exécution menant à l'état $q_1$ de lettre l.\newline
+
+$\phi_5 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l \in \{1, ..., len(w)\},\ q_0, q_1 \in \{0, ..., k-1\}}((x_{n, q_0, w, l-1} \wedge t_{q_0, q_1, w[l]}) \rightarrow x_{n, q_1, w, l})$\newline
+
+En CNF:\newline
+
+$\phi_5 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l \in \{1, ..., len(w)-1\},\ q_0, q_1 \in \{0, ..., k-1\}}(\neg x_{n, q_0, w, l-1} \vee \neg t_{q_0, q_1, w[l]}  \vee x_{n, q_1, w, l})$\newline\newline
+- Si une exécution n'existe pas pour une lettre l d'un mot w pour tous les états $q_0$ (c'est à dire, il n'existe pas de transition de lettre w[l-1] pour l'état précédent), il n'existe pas d'exécution pour la lettre l+1 du même mot.\newline
+
+$\phi_6 = \bigwedge_{n \in \{P, N\},\ w \in n,\ l \in \{1, ..., len(w)\},\  q_0 \in \{0, ..., k-1\}}((\bigwedge_{ q_1 \in \{0, ..., k-1\},\ q_0 \neq q_1} \neg x_{n, q_1, w, l}) \rightarrow \neg x_{n, q_0, w, l})$\newline
+
+En CNF:\newline
+
+$\phi_6 = \bigwedge_{n \in \{N, P\}, q_1 \in \{0, ..., k-1\}, w \in n, l \in \{1, ..., len(w)\}}((\bigvee_{q_0 \in \{0,..,k-1\}}x_{n,q_0,w,l}) \vee \neg x_{n,q_1,w,l+1})$\newline\newline
+-Au plus une transition existe par lettre l de l'alphabet $\Sigma$ pour tout état initial $q_0$:\newline
+
+$\phi_7 = \bigwedge_{l \in \Sigma}\bigwedge_{q_0,q_1 \in \{0,..,k-1\}}( t_{q_0,q_1,l} \rightarrow \bigwedge_{q_2 \in \{0,..,k-1\} q_1\neq q_2 } t_{q_0,q_2,l})$\newline
+
+En CNF:\newline
+
+$\phi_7 = \bigwedge_{l \in \Sigma}\bigwedge_{q_0,q_1,q_2 \in \{0,..,k-1\} q_1\neq q_2 }( \neg t_{q_0,q_1,l} \vee \neg t_{q_0,q_2,l})$\newline\newline
+-L'état final d'une exécution d'un mot de P est un état acceptant\newline
+
+$\phi_8 = \bigwedge_{n = P,\ w \in n,\ l=len(w),\ q \in \{0,..,k-1\}}(x_{n, q, w, l} \rightarrow q_q)$\newline
+
+En CNF:\newline
+
+$\phi_8 = \bigwedge_{n = P,\ w \in n,\ l=len(w),\ q \in \{0,..,k-1\}}(\neg x_{n, q, w, l} \vee q_q)$\newline\newline
+-L'état final d'une exécution complète d'un mot de N est un état non acceptant\newline
+
+$\phi_9 = \bigwedge_{n = N,\ w \in n,\ l=len(w),\ q \in \{0,..,k-1\}}(x_{n, q, w, l} \rightarrow \neg q_q)$\newline
+
+En CNF:\newline
+
+$\phi_9 = \bigwedge_{n = N,\ w \in n,\ l=len(w),\ q \in \{0,..,k-1\}}(\neg x_{n, q, w, l} \vee \neg q_q)$\newline\newline
+La formule finale est alors:\newline
+\begin{center}
+    $\phi = \phi_1 \wedge \phi_2 \wedge \phi_3 \wedge \phi_4 \wedge \phi_5 \wedge \phi_6 \wedge \phi_7 \wedge \phi_8 \wedge \phi_9$\newline
+\end{center}
+
+
+
+\subsection{Question 2}
+Voir l'implémentation dans la fonction gen\_aut() dans le fichier project.py.
+
+\subsection{Question 3}
+L'idée consiste à trouver un nombre d'états x où k est compris entre 1 et x.\newline
+Notre implémentation recherche le mot le plus long dans P et N. On sait que le nombre d'états maximum dans cette automate est la longueur du mot le plus long + 1. Il suffit alors de faire tourner l'algorithme originel une boucle while qui cherche une solution a partir de la valeur de k=1, qui s'incrémente après chaque itération.\newline
+
+Exemple :  \newline
+$\Sigma$ = $"ab"$ \newline
+P = $['abaa', 'baa', 'baaabba', 'baabbb', 'bab', 'babaa', 'babbab', 'babbb', 'bba', 'bbaa', 'bbab', 'bbabba', \newline
+'bbb', 'bbba', 'bbbab', 'bbbb', 'bbbba', 'bbbbab']$\newline
+N = $['', 'a', 'aa', 'aaa', 'b', 'ba', 'baaa', 'baaaa', 'baab', 'baba', 'bababb', 'babb', 'bb', 'bbaaa', 'bbaaba', 'bbabb', 'bbbabb']$\newline
+Le mot le plus long a une longueur de 7 lettres. Donc l'automate peut avoir 1 à 8 états.
+
+\newpage
+\subsection{Question 4}
+
+Il suffit de rajouter deux clauses:\newline
+- La première garantit que tous les états ont n transitions sortantes, n étant la taille de l'alphabet:\newline
+
+$\phi_{10} = \bigwedge_{l \in \Sigma, q_0 \in \{0, ..., k-1\}}(\bigvee_{q1 \in \{0, ..., k-1\}}(t_{q_0, q_1, l}))$\newline\newline
+- La seconde garantit que N, tout comme P dans la question 1, n'a que des exécutions complètes
+
+$\phi_{11} = \bigwedge_{n \in N,\ w \in n,\ l \in \{1, ..., len(w)\}}(\bigvee_{ q \in \{0, ..., k-1\}}  x_{n, q, w, l})$\newline\newline
+
+La formule finale est alors:\newline
+\begin{center}
+    $\phi_{complete} = \phi_1 \wedge \phi_2 \wedge \phi_3 \wedge \phi_4 \wedge \phi_5 \wedge \phi_6 \wedge \phi_7 \wedge \phi_8 \wedge \phi_9 \wedge \phi_{10} \wedge \phi_{11}$\newline
+\end{center}
+
+
+\subsection{Question 5}
+Pour qu'un automate soit réversible, il faut que chaque état de celui-ci aie une seule transition entrante pour chaque lettre de l'alphabet. Nous pouvons accomplir ceci avec une seule clause, une version altérée de la clause $\phi_7$ de la question 2.\newline
+
+$\bigwedge_{l \in \Sigma}\bigwedge_{q_0,q_1,q_2 \in \{0,..,k-1\} q_1\neq q_2 }( \neg t_{q_1,q_0,l} \vee \neg t_{q_2,q_0,l})$\newline\newline
+
+\subsection{Question 6} 
+Il suffit de créer une clause pour toutes les variables des états acceptants possibles, et de limiter le nombre de variables pouvant être vraies à maximum $l$. Cela se fait en utilisant la méthode $atmost$.
+\begin{lstlisting}[language=Python]
+lits = []
+for q in range(k):
+    lits.append(myvpool.id((q)))
+
+cnf.extend(CardEnc.atmost(lits, ell, vpool=myvpool, encoding=EncType.seqcounter))
+\end{lstlisting}
+
+\subsection{Question 7}
+En théorie, il suffit de retirer les clauses $\phi_2$ et $\phi_7$, pour ne plus limiter le nombre d'exécutions et de transitions possibles, et de changer la clause $\phi_8$ pour que, si plusieurs exécutions arrivent à des états finaux différents, au moins un de ces états est acceptant.
+Pour ce faire, nous utilisons la formule:\newline\newline
+$\bigwedge_{n = P, w \in n, l = len(w)} (\bigvee_{q0 \in combinations(k)[i]} (\neg x_{n, q0, w, l} \vee q_{q0}) (\bigvee_{q1 \in  reverse\_combinations(k)[i]} (x_{n, q1, w, l}))$\newline\newline
+où $combinations(k)$ est l'ensemble des combinaisons possibles des k états, et $reverse\_combinations(k)$ est la différence $Q - combinations(k)$.\newline
+Donc, par exemple, pour $k = 3, Q = [0, 1, 2]$:\newline
+\begin{flalign}
+combinations(k) =          &[(), (0,), (1,), (2,), (0, 1), (0, 2), (1, 2), (0, 1, 2)]&&\\
+reverse\_combinations(k) = &[(0, 1, 2), (1, 2), (0, 2), (0, 1), (2,), (1,), (0,), ()]&&  
+\end{flalign}
+Or, ces changements ne semblent pas fonctionner dans les tests. Ils n'arrivent pas à former l'automate de $POSITIVE\_NFA\_INSTANCES$, et vu que aucune solution partielle n'est retournée par la formule, il est difficile de trouver où se situe l'erreur dans celle-ci.
+
+\subsection{Question 8} 
+Si k est donné alors il suffit d'utiliser une boucle while pour "au plus k états" et d'essayer de trouver une solution avec $n$ états comprit entre 1 et $k$.\newline
+Pour "au plus k' transition", il suffit de faire la même chose que la question 6. Il faut créer une clause pour toutes les transitions possible et utiliser la méthode $atmost$ pour limiter le nombre de celles-ci.
+\begin{lstlisting}[language=Python]
+
+x = 1
+
+while x <= k:
+    
+    lits = []
+    for w in alphabet:
+        for q0 in range(k):
+            for q1 in range(k):
+                lits.append(myvpool.id((q0, q1, w)))
+    
+    cnf.extend(CardEnc.atmost(lits, k_prime, vpool=myvpool, encoding=EncType.seqcounter))
+
+    x+=1
+\end{lstlisting}
+
+\end{document}
